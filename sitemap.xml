@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://hmahey-ai.github.io/</loc></url>
-<url><loc>https://hmahey-ai.github.io/tools.html</loc></url>
-<url><loc>https://hmahey-ai.github.io/automation.html</loc></url>
-<url><loc>https://hmahey-ai.github.io/automation/tool-page-ranking/</loc></url>
-<url><loc>https://hmahey-ai.github.io/about.html</loc></url>
-<url><loc>https://hmahey-ai.github.io/case-studies/</loc></url>
-<url><loc>https://hmahey-ai.github.io/case-studies/tickertape-blog-growth-strategy/</loc></url>
+<url><loc>https://hmahey-ai.github.io/</loc><lastmod>2026-12-31T00:08:46+05:30</lastmod></url>
+<url><loc>https://hmahey-ai.github.io/case-studies/</loc><lastmod>2026-12-31T00:08:46+05:30</lastmod></url>
+<url><loc>https://hmahey-ai.github.io/case-studies/tickertape-blog-growth-strategy/</loc><lastmod>2026-12-31T00:07:06+05:30</lastmod></url>
+<url><loc>https://hmahey-ai.github.io/automation.html</loc><lastmod>2026-12-31T00:07:06+05:30</lastmod></url>
+<url><loc>https://hmahey-ai.github.io/automation/tool-page-ranking/</loc><lastmod>2026-12-31T00:07:06+05:30</lastmod></url>
+<url><loc>https://hmahey-ai.github.io/tools.html</loc><lastmod>2026-12-31T00:07:06+05:30</lastmod></url>
+<url><loc>https://hmahey-ai.github.io/about.html</loc><lastmod>2026-12-31T00:07:06+05:30</lastmod></url>
 </urlset>
