@@ -44,7 +44,7 @@ document.querySelectorAll('.wt').forEach(box => {
     },
     async (id, now) => {
       for (const [k, [text, tag]] of FIXES.entries()) { const r = el('div', 'wt-fix'); r.append(el('i', '', String(k + 1)), el('b', '', text), el('small', '', tag)); stage.append(r); if (!now) await wait(950, id); }
-      stage.append(el('div', 'wt-end', 'You choose what to build. Claude Code makes the changes on a branch.'));
+      stage.append(el('div', 'wt-end', 'You get the full report as a PDF, with each fix explained.'));
       if (!now) await wait(4200, id);
     }
   ];
