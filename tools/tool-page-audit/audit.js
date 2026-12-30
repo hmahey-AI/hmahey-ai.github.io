@@ -155,7 +155,7 @@ function toolPageAudit(rulesOnly) {
     return a;
   }
 
-  if (rulesOnly) return { audit, ranking, rankAdvice };
+  if (rulesOnly) return { audit, ranking, rankAdvice, measureToolPage };
 
   // The panel shown on the page being audited
   const old = document.getElementById('tool-page-audit'); if (old) { old.remove(); return; }
