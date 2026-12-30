@@ -319,3 +319,4 @@ body{font-size:12pt}.top nav,.top a:not(.me),.skip,.onpage,.take,.next,.end,.foo
 .feature h2,.feature h3{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:22px 0 10px}
 .feature p+p{margin-top:22px}.feature img{width:100%;height:auto;background:#fff;border-radius:18px}
 .case-top+.band .feature,section>.wrap>.feature:first-child{margin-top:0}
+.feature .ftag{margin:0 0 18px}.feature .tag{background:#fff}.feature+.feature{margin-top:24px}.feature>*{min-width:0}.feature .wt b{font-size:inherit;line-height:inherit;letter-spacing:0;color:inherit}.feature .wt .wt-field b,.feature .wt .wt-card>b{font-size:14px;line-height:1.35}
