@@ -1,8 +1,8 @@
 {
-// Shared by the tool page and the automation page. Needs audit.js.
+// Needs audit.js.
 const $ = id => document.getElementById(id);
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
-const { audit, ranking, rankAdvice } = toolPageAudit(true);
+const { audit, ranking, rankAdvice } = toolPageAudit();
 const PAGE = {"v": 1, "url": "https://www.aerosend.io/tools/deliverability-checker/", "title": "Take Free Email Deliverability Test - Check Inbox Placement", "vw": 1366, "vh": 768, "words": 577, "fields": [{"kind": "email", "label": "Your Email", "name": "email", "form": 0, "top": 366, "w": 238, "h": 54}, {"kind": "select-one", "label": "Email Sequencer", "name": "sequencer", "form": 0, "top": 366, "w": 238, "h": 52}, {"kind": "text", "label": "API key (How to get your API Key)", "name": "apikey", "form": 0, "top": 473, "w": 495, "h": 54}], "buttons": [{"text": "Generate Free Report", "link": false, "top": 589, "w": 495, "h": 48}, {"text": "Get Started", "link": true, "top": 1964, "w": 146, "h": 47}], "heads": [{"level": 1, "text": "Free Email Deliverability Checker", "top": 200}, {"level": 4, "text": "Analyze reply rates by provider", "top": 300}, {"level": 4, "text": "Fill The Form To Get :", "top": 400}, {"level": 2, "text": "Run a Free Email Deliverability Test", "top": 500}, {"level": 4, "text": "x", "top": 600}, {"level": 2, "text": "What We Check to Test Your Email Deliverability", "top": 700}, {"level": 3, "text": "Google Workshop", "top": 800}, {"level": 2, "text": "Frequently Asked Questions", "top": 900}, {"level": 3, "text": "How does Aerosend deliverability checker work?", "top": 1000}], "frames": [], "results": 1, "status": 5, "metrics": 18, "tables": 0, "lists": 0, "faq": 6, "faqHead": true, "schema": ["WebPage", "WebApplication", "Offer", "FAQPage"], "waits": ["Your Deliverability Report is Being Prepared", "Check your inbox"], "text": ""};
 const SERP = [{"pos": 1, "title": "Cold Email Deliverability Test", "url": "https://generate.folderly.com/email-deliverability-test"}, {"pos": 2, "title": "9 Best Email Deliverability Monitoring Tools (2026)", "url": "https://instantly.ai/blog/email-deliverability-monitoring-tools/"}, {"pos": 3, "title": "Free Tools to Verify Email Deliverability", "url": "https://mailtester.com/blog/free-tools-verify-email-deliverability-freelance-outreach/"}, {"pos": 4, "title": "Email Deliverability Tester - SPF, DKIM, DMARC", "url": "https://www.clicsight.com/email-deliverability-test"}, {"pos": 5, "title": "Email Deliverability Test: Check If You Land in Spam", "url": "https://muhammadbasim.com/blog/email-deliverability-test"}, {"pos": 6, "title": "10 Best Email Deliverability Tools: Free vs. Paid", "url": "https://enflowdigital.com/10-best-email-deliverability-tools-free-vs-paid/"}, {"pos": 7, "title": "Mail tester: 11 tools to test deliverability in 2026", "url": "https://www.waalaxy.com/blog/email-contact-data/mail-tester-tools"}, {"pos": 8, "title": "How to Test Email Deliverability & Improve Inbox Placement", "url": "https://www.saleshandy.com/blog/email-deliverability-test"}, {"pos": 9, "title": "Free Email Deliverability Checker", "url": "https://mailtester.com/blog/free-email-deliverability-checker-freelancers/"}, {"pos": 19, "title": "Why I Quit Food Delivery Apps", "url": "https://time.com/article/2026/05/08/why-i-quit-food-delivery-apps/"}];
 const demo = { step: 3, email: true, key: true, page: false, name: false }, k = ranking(SERP, PAGE.url);
@@ -37,18 +37,6 @@ function show() {
 document.querySelectorAll('.tp-st button').forEach((t, i) => t.addEventListener('click', () => { demo.step = i + 1; show(); }));
 show();
 
-// The full example result
-if ($('exrows')) {
-  const r = audit(PAGE, 'free email deliverability checker', 'email');
-  $('exscore').textContent = r.score + '/100';
-  $('exrows').replaceChildren(...r.rows.map(x => { const d = make('div', '', 'tp-row'), t = make('div'); t.append(make('span', x.name), make('span', x.got + '/' + x.max)); d.append(t, make('small', x.seen)); return d; }));
-  $('exfix').replaceChildren(...[...rankAdvice(k), ...r.fixes].slice(0, 6).map(f => { const x = make('li'); x.append(make('strong', f.fix), f.why); return x; }));
-}
-
-if ($('drag')) {
-$('drag').href = 'javascript:' + encodeURIComponent('(' + toolPageAudit + ')()');
-$('drag').addEventListener('click', e => { e.preventDefault(); $('dragnote').textContent = 'Don’t click it here. Drag it to your bookmarks bar, open your tool page, then click it there. On a phone, open this page on a computer.'; });
-}
 if ($('p1')) {
 function prompts() {
   const u = $('furl').value.trim() || 'PAGE LINK', k = $('fq').value.trim() || 'SEARCH PHRASE', c = $('fc').value.trim() || 'COUNTRY';
@@ -97,7 +85,8 @@ Compare both with the earlier results in this chat. Tell me what improved, what 
 }
 for (const i of ['furl', 'fq', 'fc']) $(i).addEventListener('input', prompts);
 prompts();
-for (const [t, a, b] of [['tc', 'pc', 'pm'], ['tm', 'pm', 'pc']]) $(t).addEventListener('click', () => { $(a).hidden = false; $(b).hidden = true; $('tc').setAttribute('aria-selected', t === 'tc'); $('tm').setAttribute('aria-selected', t === 'tm'); });
+const picks = [['tc', 'pc'], ['tm', 'pm']];
+picks.forEach(([t]) => $(t).addEventListener('click', () => picks.forEach(([x, y]) => { $(x).setAttribute('aria-selected', x === t); $(y).hidden = x !== t; })));
 document.querySelectorAll('.tp-code button').forEach(b => b.addEventListener('click', async () => {
   const pre = b.closest('.tp-code').querySelector('pre');
   try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(pre); b.textContent = 'Selected'; }
