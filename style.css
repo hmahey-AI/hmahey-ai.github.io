@@ -313,3 +313,9 @@ body{font-size:12pt}.top nav,.top a:not(.me),.skip,.onpage,.take,.next,.end,.foo
 /* Header with seven links: tighter on tablets, name and Contact on their own row on phones */
 @media screen and (max-width:1020px){.top .wrap{column-gap:16px}}
 @media screen and (max-width:870px){.top .wrap{column-gap:20px}.top .me{flex:1 1 calc(100% - 140px);white-space:nowrap}.top .btn{order:1}.top a:not(.btn):not(.me){order:2;padding:10px 0;font-size:15px}}
+
+.feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 48px;align-items:center;background:var(--ice);border-radius:28px;padding:clamp(24px,4vw,48px);margin-top:28px}
+.feature b{display:block;font-size:clamp(56px,7vw,92px);line-height:1;letter-spacing:-.03em;color:var(--blue)}
+.feature h2,.feature h3{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:22px 0 10px}
+.feature p+p{margin-top:22px}.feature img{width:100%;height:auto;background:#fff;border-radius:18px}
+.case-top+.band .feature,section>.wrap>.feature:first-child{margin-top:0}
