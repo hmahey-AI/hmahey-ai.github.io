@@ -23,7 +23,7 @@
   const filters = all('.tabs button');
   filters.forEach((b) => b.addEventListener('click', () => {
     filters.forEach((x) => x.setAttribute('aria-pressed', x === b));
-    all('.card').forEach((c) => { c.hidden = b.value !== 'All' && c.dataset.tag !== b.value; });
+    all('.card, .feature').forEach((c) => { c.hidden = b.value !== 'All' && c.dataset.tag !== b.value; });
   }));
 
   // AEO Scorecard: each score times its weight, added up, divided by 70, out of 100
